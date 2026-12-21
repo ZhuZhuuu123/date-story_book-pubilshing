@@ -805,6 +805,18 @@ var Vr={},Br={};var Fr=function(){function t(t,e,n){var i=this;this._sleepAfterS
   .c6-hrow .fill,.c6-time .fill,.c6-gap-row .fill,.c6-bar,.c6-stack span{width:var(--w)!important;transition:none!important}
   .c6-ratio,.c6-fac{opacity:1!important;transform:none!important;transition:none!important}
 }
+
+/* ===== 06 章高级图表容器：雷达/玫瑰/仪表盘/环形（含入场动效） ===== */
+.c6g{width:100%;box-sizing:border-box;margin:4px auto 2px;opacity:0;transform:translateY(16px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.c6-block.in-view .c6g{opacity:1;transform:none}
+.c6g-radar,.c6g-rose,.c6g-donut{height:330px;min-height:280px}
+.c6g-gauge{height:250px;min-height:220px}
+@media(max-width:760px){
+  .c6g-radar,.c6g-rose,.c6g-donut{height:290px;min-height:250px}
+  .c6g-gauge{height:230px;min-height:200px}
+}
+@media print{ .c6g{height:280px!important;opacity:1!important;transform:none!important;transition:none!important} }
+@media (prefers-reduced-motion: reduce){ .c6g{opacity:1!important;transform:none!important;transition:none!important} }
 </style>
 </head>
 <body>
@@ -1160,27 +1172,14 @@ var Vr={},Br={};var Fr=function(){function t(t,e,n){var i=this;this._sleepAfterS
 <h3>纸页与屏幕，各占一角</h3>
 <p class="c6-desc">2024 年成年国民中，数字化阅读方式接触率 80.6%，图书阅读率 59.9%。这些指标描述的是"接触过"，彼此可以重叠，不能相加。</p>
 <div class="c6-panel">
-<div class="c6-hbars">
-<div class="c6-hrow hot"><div class="n">数字化阅读</div><div class="track"><div class="fill" style="--w:80.6%"></div></div><div class="v">80.6%</div></div>
-<div class="c6-hrow"><div class="n">手机阅读</div><div class="track"><div class="fill" style="--w:78.7%"></div></div><div class="v">78.7%</div></div>
-<div class="c6-hrow hot"><div class="n">图书阅读</div><div class="track"><div class="fill" style="--w:59.9%"></div></div><div class="v">59.9%</div></div>
-<div class="c6-hrow"><div class="n">听书</div><div class="track"><div class="fill" style="--w:38.5%"></div></div><div class="v">38.5%</div></div>
-<div class="c6-hrow"><div class="n">报纸阅读</div><div class="track"><div class="fill" style="--w:22.5%"></div></div><div class="v">22.5%</div></div>
-<div class="c6-hrow"><div class="n">期刊阅读</div><div class="track"><div class="fill" style="--w:17.1%"></div></div><div class="v">17.1%</div></div>
-</div>
+<div class="c6g c6g-radar" id="c6gRadar" role="img" aria-label="雷达图：六类阅读接触率，数字化阅读80.6%、手机阅读78.7%、图书阅读59.9%、听书38.5%、报纸阅读22.5%、期刊阅读17.1%"></div>
 </div>
 </div>
 <div class="c6-block reveal">
 <h3>一天里，书和手机各占了多久？</h3>
 <p class="c6-desc">阅读率在上升，但时间分配给出另一面：2024 年成年国民人均每天读书 24.41 分钟，手机接触 108.76 分钟。</p>
 <div class="c6-panel">
-<div class="c6-times">
-<div class="c6-time"><div class="n">手机接触</div><div class="track"><div class="fill net" style="--w:100%"></div></div><div class="v">108.76′</div></div>
-<div class="c6-time"><div class="n">网络在线</div><div class="track"><div class="fill net" style="--w:58.6%"></div></div><div class="v">63.76′</div></div>
-<div class="c6-time"><div class="n">纸质图书</div><div class="track"><div class="fill paper" style="--w:22.4%"></div></div><div class="v">24.41′</div></div>
-<div class="c6-time"><div class="n">电子阅读器</div><div class="track"><div class="fill minor" style="--w:9.5%"></div></div><div class="v">10.29′</div></div>
-</div>
-<div class="c6-ratio">看手机的时间，是看书时间的 <b>4.5</b> 倍——"深阅读"，仍是这个时代需要作答的题。</div>
+<div class="c6g c6g-rose" id="c6gRose" role="img" aria-label="玫瑰图：人均日均时长，手机接触108.76分钟、网络在线63.76分钟、纸质图书24.41分钟、电子阅读器10.29分钟"></div>
 </div>
 </div>
 <div class="c6-block reveal">
@@ -1203,12 +1202,12 @@ var Vr={},Br={};var Fr=function(){function t(t,e,n){var i=this;this._sleepAfterS
 <h3>把书房，建在走路能到的地方</h3>
 <p class="c6-desc">2024 年，53.9% 的城镇成年居民表示住处附近有至少一种阅读设施。城市书房、社区书屋、农家书屋——让"每天读点书"从盆景变成风景。</p>
 <div class="c6-panel">
-<div class="c6-idx"><div class="c6-idx-t"><span>附近有至少一种阅读设施（城镇成年居民）</span><b>53.9%</b></div><div class="c6-track"><div class="c6-bar" style="--w:53.9%"></div></div></div>
+<div class="c6g c6g-gauge" id="c6gGauge" role="img" aria-label="仪表盘：53.9%的城镇成年居民住处附近有至少一种阅读设施"></div>
 <div class="c6-facs">
-<div class="c6-fac"><div class="p"><span class="cu" data-to="36.4" data-dec="1">0</span>%</div><div class="n">使用过书店</div></div>
-<div class="c6-fac"><div class="p"><span class="cu" data-to="15.8" data-dec="1">0</span>%</div><div class="n">使用过图书馆</div></div>
-<div class="c6-fac"><div class="p"><span class="cu" data-to="13.7" data-dec="1">0</span>%</div><div class="n">使用过城市书房</div></div>
-<div class="c6-fac"><div class="p"><span class="cu" data-to="78.2" data-dec="1">0</span>%</div><div class="n">图书馆满意度</div></div>
+<div class="c6-fac"><div class="p">36.4%</div><div class="n">使用过书店</div></div>
+<div class="c6-fac"><div class="p">15.8%</div><div class="n">使用过图书馆</div></div>
+<div class="c6-fac"><div class="p">13.7%</div><div class="n">使用过城市书房</div></div>
+<div class="c6-fac"><div class="p">78.2%</div><div class="n">图书馆满意度</div></div>
 </div>
 </div>
 </div>
@@ -1216,20 +1215,7 @@ var Vr={},Br={};var Fr=function(){function t(t,e,n){var i=this;this._sleepAfterS
 <h3>近三成人，觉得自己读得少</h3>
 <p class="c6-desc">书越来越多，焦虑也跟着来了。2024 年，49.9% 的成年国民认为自己的阅读量"一般"，28.9% 认为"很少或比较少"——阅读的获得感，仍有提升空间。</p>
 <div class="c6-panel">
-<div class="c6-stack">
-<span style="--w:3.4%;background:var(--red)" title="很多 3.4%"></span>
-<span style="--w:15.8%;background:var(--gold-deep)" title="比较多 15.8%"></span>
-<span style="--w:49.9%;background:var(--minor)">49.9% 一般</span>
-<span style="--w:28.9%;background:var(--ink-soft)">28.9% 偏少</span>
-<span style="--w:2%;background:#a89c8b" title="未作答约 2%"></span>
-</div>
-<div class="c6-legend">
-<span><i style="background:var(--red)"></i>很多 3.4%</span>
-<span><i style="background:var(--gold-deep)"></i>比较多 15.8%</span>
-<span><i style="background:var(--minor)"></i>一般 49.9%</span>
-<span><i style="background:var(--ink-soft)"></i>很少／比较少 28.9%</span>
-<span><i style="background:#a89c8b"></i>未作答约 2%</span>
-</div>
+<div class="c6g c6g-donut" id="c6gDonut" role="img" aria-label="环形图：阅读量自评，很多3.4%、比较多15.8%、一般49.9%、偏少28.9%、未作答约2%"></div>
 <div class="c6-ratio" style="margin-top:18px">对阅读"满意"的仅 <b>30.0%</b>，14.2% 表示不满意。全民阅读，既要有书读，也要读得其所。</div>
 </div>
 </div>
@@ -1247,7 +1233,6 @@ var Vr={},Br={};var Fr=function(){function t(t,e,n){var i=this;this._sleepAfterS
 <div class="rv-i"><img alt="" aria-hidden="true" class="rv-ico" src="data:image/webp;base64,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"/><span class="rv-num"><span class="cu" data-dec="2" data-to="14.40">0</span><em>亿册</em></span><span class="rv-lb">全民 · 图书馆藏量</span></div>
 </div>
 </div>
-<p class="reveal">这些指标共同勾勒出公共阅读的几个关键维度：资源总量在增长，服务网络在延伸，阅读人群也在扩展。</p>
 </section>
 <footer>
 <div class="src">
@@ -1786,7 +1771,7 @@ window.ROSE_TITLE = {"少儿": "File:A single mother reading a book to her two c
             return d?{dx:d[0],dy:d[1],hideOverlap:true}:{hideOverlap:true};
           },
           itemStyle:{borderColor:'#fff',borderWidth:.6,areaColor:'#d9d5cc'},
-          emphasis:{label:{show:true,color:'#fff'},itemStyle:{areaColor:RED}}}]
+          emphasis:{label:{show:true,color:'#413a31',fontWeight:800,textBorderColor:'#fffdf7',textBorderWidth:2.4},itemStyle:{areaColor:RED}}}]
       };
     }
     function drawProv(){ if(!echarts.getMap('china')){ setTimeout(drawProv,200); return; } chart.setOption(opt()); chart.resize(); }
@@ -2053,20 +2038,97 @@ window.ROSE_TITLE = {"少儿": "File:A single mother reading a book to her two c
   (function(){
     var el=document.getElementById('moneyChart'); if(!el) return;
     var c=echarts.init(el);
-    c.setOption({
-      animationDuration:0,
-      grid:{left:58,right:28,top:28,bottom:40},
-      tooltip:Object.assign({trigger:'axis',formatter:function(ps){return ps[0].axisValue+' 年：<b>'+ps[0].value+' 亿元</b>';}},tipStyle()),
-      xAxis:Object.assign({type:'category',data:D.moneyYears,boundaryGap:false},axisCommon()),
-      yAxis:Object.assign({type:'value',name:'亿元',min:400,max:1100},axisCommon()),
-      series:[{type:'line',data:D.money,smooth:.35,symbolSize:7,
-        lineStyle:{width:3,color:RED},itemStyle:{color:RED},
-        areaStyle:{color:new echarts.graphic.LinearGradient(0,0,0,1,[{offset:0,color:'rgba(178,58,46,.28)'},{offset:1,color:'rgba(178,58,46,.02)'}])},
-        markPoint:{data:[{coord:['2019',1022.7],value:'1022.7',name:'2019 高点'},{coord:['2023',912],value:'912',name:'2023'}],symbolSize:42,label:{fontSize:11,color:'#fff'},itemStyle:{color:GOLD}},
-        markLine:{data:[{yAxis:912}],symbol:'none',lineStyle:{color:GOLD,type:'dashed'},label:{formatter:'2023 · 912 亿',color:'#8a6420',fontSize:11}}
-      }]
-    });
-    window.addEventListener('resize',function(){ try{c.resize();}catch(e){} });
+    function build(){
+      var w=el.clientWidth||600, narrow=w<560, tiny=w<420;
+      var xa=Object.assign({type:'category',data:D.moneyYears,boundaryGap:false},axisCommon());
+      xa.axisLabel=Object.assign({},xa.axisLabel,{interval:0,hideOverlap:true,fontSize:tiny?9:11,color:INK});
+      var ya=Object.assign({type:'value',name:'亿元',min:400,max:1140},axisCommon());
+      ya.axisLabel=Object.assign({},ya.axisLabel,{fontSize:tiny?9:11,color:INK});
+      ya.nameTextStyle={fontSize:tiny?9:11,color:INK,padding:[0,0,0,2]};
+      return {
+        animationDuration:0,
+        grid:{left:narrow?44:58,right:narrow?22:30,top:tiny?46:44,bottom:narrow?28:40},
+        tooltip:Object.assign({trigger:'axis',formatter:function(ps){return ps[0].axisValue+' 年：<b>'+ps[0].value+' 亿元</b>';}},tipStyle()),
+        xAxis:xa, yAxis:ya,
+        series:[{type:'line',data:D.money,smooth:.35,symbolSize:narrow?5:7,
+          lineStyle:{width:3,color:RED},itemStyle:{color:RED},
+          areaStyle:{color:new echarts.graphic.LinearGradient(0,0,0,1,[{offset:0,color:'rgba(178,58,46,.28)'},{offset:1,color:'rgba(178,58,46,.02)'}])},
+          markPoint:{symbol:'circle',data:[{coord:['2019',1022.7],value:'1022.7',name:'2019 高点'},{coord:['2023',912],value:'912',name:'2023'}],symbolSize:tiny?9:11,label:{show:true,position:'top',distance:8,fontSize:tiny?10:12,color:'#8a6420',fontWeight:'bold',formatter:'{c}'},itemStyle:{color:GOLD,borderColor:'#fff',borderWidth:1.5}},
+          markLine:{data:[{yAxis:912}],symbol:'none',lineStyle:{color:GOLD,type:'dashed'},
+            label:{formatter:'2023 · 912 亿',color:'#8a6420',fontSize:tiny?9:11,position:'insideStartTop',distance:4}}
+        }]
+      };
+    }
+    c.setOption(build());
+    function refresh(){ try{ c.resize(); c.setOption(build(), true); }catch(e){} }
+    window.addEventListener('resize',refresh);
+    if(typeof ResizeObserver!=='undefined'){ try{ new ResizeObserver(refresh).observe(el); }catch(e){} }
+  })();
+
+  /* ===== 06 章高级图表：雷达 / 玫瑰 / 哑铃 / 仪表盘 / 环形 ===== */
+  (function(){
+    function mk(id,opt){
+      var el=document.getElementById(id); if(!el) return null;
+      var ch=echarts.init(el); charts.push(ch);
+      /* 进入视口才 setOption，让 ECharts 自带 animationDuration 真正播放 */
+      var painted=false;
+      function paint(){ if(painted) return; painted=true; try{ch.setOption(opt);}catch(e){} }
+      if(reduce){ paint(); return ch; }
+      if(window.IntersectionObserver){
+        var io=new IntersectionObserver(function(es){ es.forEach(function(e){
+          if(e.isIntersecting){ paint(); io.disconnect(); }
+        }); },{threshold:0.2});
+        io.observe(el);
+      } else { paint(); }
+      return ch;
+    }
+    var RADAR={animationDuration:reduce?0:900,
+      tooltip:Object.assign({trigger:'item'},tipStyle()),
+      radar:{indicator:[
+        {name:'数字化阅读',max:100},{name:'手机阅读',max:100},{name:'图书阅读',max:100},
+        {name:'听书',max:100},{name:'报纸阅读',max:100},{name:'期刊阅读',max:100}
+      ],radius:'64%',center:['50%','54%'],
+        axisName:{color:INK,fontSize:12},
+        splitLine:{lineStyle:{color:'#e7dcc4'}},
+        splitArea:{areaStyle:{color:['rgba(255,253,247,.5)','rgba(243,235,217,.5)']}},
+        axisLine:{lineStyle:{color:'#e7dcc4'}}},
+      series:[{type:'radar',data:[{value:[80.6,78.7,59.9,38.5,22.5,17.1],name:'接触率',
+        areaStyle:{color:'rgba(178,58,46,.25)'},lineStyle:{color:RED,width:2.5},
+        itemStyle:{color:RED},symbolSize:5,
+        label:{show:true,color:'#8a6420',fontSize:11,formatter:function(p){return p.value+'%';}}}]}]};
+    var ROSE={animationDuration:reduce?0:900,
+      tooltip:Object.assign({trigger:'item',formatter:'{b}：{c} 分钟'},tipStyle()),
+      series:[{type:'pie',radius:['12%','66%'],center:['50%','52%'],roseType:'area',
+        itemStyle:{borderColor:'#fffdf7',borderWidth:2,borderRadius:4},
+        label:{color:INK,fontSize:11,formatter:'{b} {c}′'},
+        labelLine:{length:6,length2:8},
+        data:[{name:'手机接触',value:108.76,itemStyle:{color:RED}},
+          {name:'网络在线',value:63.76,itemStyle:{color:'#d9674f'}},
+          {name:'纸质图书',value:24.41,itemStyle:{color:GOLD}},
+          {name:'电子阅读器',value:10.29,itemStyle:{color:'#a89c8b'}}]}]};
+    var GAUGE={animationDuration:reduce?0:1000,
+      series:[{type:'gauge',startAngle:205,endAngle:-25,min:0,max:100,
+        radius:'92%',center:['50%','62%'],
+        progress:{show:true,width:16,roundCap:true,itemStyle:{color:RED}},
+        axisLine:{lineStyle:{width:16,color:[[1,'#e7dcc4']]}},
+        axisTick:{show:false},splitLine:{show:false},axisLabel:{show:false},
+        pointer:{show:false},anchor:{show:false},title:{show:false},
+        detail:{valueAnimation:!reduce,formatter:'{value}%',color:RED,fontSize:36,
+          fontWeight:'bold',offsetCenter:[0,'-8%']},
+        data:[{value:53.9}]}]};
+    var DONUT={animationDuration:reduce?0:900,
+      tooltip:Object.assign({trigger:'item',formatter:'{b}：{c}%'},tipStyle()),
+      series:[{type:'pie',radius:['44%','70%'],center:['50%','50%'],
+        itemStyle:{borderColor:'#fffdf7',borderWidth:2,borderRadius:3},
+        label:{color:INK,fontSize:11,formatter:'{b} {c}%'},
+        labelLine:{length:6,length2:8},
+        data:[{name:'很多',value:3.4,itemStyle:{color:RED}},
+          {name:'比较多',value:15.8,itemStyle:{color:'#c9a14a'}},
+          {name:'一般',value:49.9,itemStyle:{color:'#6b6258'}},
+          {name:'偏少',value:28.9,itemStyle:{color:'#9c8f80'}},
+          {name:'未作答',value:2,itemStyle:{color:'#a89c8b'}}]}]};
+    mk('c6gRadar',RADAR); mk('c6gRose',ROSE);
+    mk('c6gGauge',GAUGE); mk('c6gDonut',DONUT);
   })();
 
   /* 全局 resize */
